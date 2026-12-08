@@ -15,42 +15,67 @@ sys.stderr.reconfigure(encoding="utf-8")
 def build_student(name, age, score):
     """返回 {'name': name, 'age': age, 'score': score}。"""
     # TODO
+    return {'name' : name, 'age' : age, 'score' : score}
     pass
 
 
 def get_score(student, default=0):
     """安全地取 'score'，不存在时返回 default。"""
     # TODO
+    if student.get('score'):
+        return student['score']
+    return default
     pass
 
 
 def bump_score(student, delta):
     """把 student 的 score 增加 delta，原地修改并返回 student。"""
     # TODO
+    student['score'] += delta
+    return student
     pass
 
 
 def count_words(words):
     """统计每个单词出现的次数，返回字典。"""
     # TODO: counts.get(word, 0) + 1
+    # dict = dict.fromkeys(words, 0)
+    dict = {}
+    for word in words:
+        if word in dict:
+            dict[word] += 1
+        else:
+            dict[word] = 1
+    return dict
     pass
 
 
 def invert(d):
     """交换键和值（假设值不重复），返回新字典。"""
     # TODO: 遍历 d.items()
+    new_dict = {}
+    for key, value in d.items():
+        new_dict[value] = key
+    return new_dict
     pass
 
 
 def students_above(students, threshold=80):
     """返回成绩严格大于 threshold 的学生姓名列表，保持原顺序。"""
     # TODO
+    good_students = []
+    for student in students:
+        if student['score'] > threshold:
+            good_students.append(student['name'])
+    return good_students
     pass
 
 
 def sort_by_score(students):
     """返回按 score 从高到低排序的新列表，不修改原列表。"""
     # TODO: sorted + key
+    sorted_students = sorted(students, key=get_score, reverse=True)
+    return sorted_students
     pass
 
 

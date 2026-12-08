@@ -15,30 +15,38 @@ sys.stderr.reconfigure(encoding="utf-8")
 def unique_in_order(items):
     """去重并保持每个元素第一次出现的顺序，返回列表。"""
     # TODO: 用 set 记录见过的元素
+    return list(dict.fromkeys(items))
     pass
 
 
 def common(a, b):
     """返回 a 和 b 的交集（set）。"""
     # TODO
+    return set(a) & set(b)
     pass
 
 
 def only_in_first(a, b):
     """返回只在 a 中、不在 b 中的元素（set）。"""
     # TODO: 注意差集方向
+    return set(a) - set(b)
     pass
 
 
 def symmetric(a, b):
     """返回 a 和 b 的对称差（set）。"""
     # TODO
+    return set(a) ^ set(b)
     pass
 
 
 def is_subset(a, b):
     """判断 a 是否为 b 的子集，返回 bool。"""
     # TODO
+    if a <= b :
+        return True
+    else :
+        return False
     pass
 
 
@@ -48,6 +56,11 @@ def count_unique_words(text):
     简单按空格拆分即可，不考虑标点。
     """
     # TODO: split + lower + set
+    if not text:
+        return 0
+    l_text = text.lower().split(" ")
+    return len(set(l_text))
+
     pass
 
 
